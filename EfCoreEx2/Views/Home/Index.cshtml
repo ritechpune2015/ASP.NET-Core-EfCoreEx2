@@ -5,7 +5,19 @@
     </head>
     <body>
         <h2> Product List </h2>
+        <a asp-action="Create"> Create New </a>
+        <table>
+        <tr>
+            <td>
+                <form asp-action="SearchByName" method="get">
+                 Name: <input type="text" name="PName" />
+                <input type="submit" value="Search" />
+                </form>
+            </td>
+        </tr>
+        </table>
         <table border="1">
+          
             <thead>
                 <tr>
                    <th> Product ID </th>
@@ -28,6 +40,10 @@
                   <td> @temp.Price</td>
                   <td> @temp.Category.CategoryName </td>
                   <td>@temp.Category.MainCategory.MainCategoryName</td>
+                  <td>
+                      <a asp-action="Edit" asp-route-id="@temp.ProductID">Edit</a>
+                      <a asp-action="Delete" asp-route-id="@temp.ProductID">Delete</a>
+                  </td>
               </tr>    
             }
         </tbody>
